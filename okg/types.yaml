@@ -1,0 +1,48 @@
+# Built-in OKG types. Add your own with:  okg type add my-types.yaml
+# (same shape as this file; anything you leave out keeps its default).
+
+# Default limits, in tokens (1 token ~ 4 characters). null = no limit.
+limits:
+  handle_tokens: 256              # one node's handle
+  body_tokens: 10000              # one node's body
+  children_handle_tokens: 4000    # all handles under one ontological node
+  children_body_tokens: 100000    # all bodies under one ontological node
+  children_count: null            # number of children under one ontological node
+  children_display_tokens: 10000  # the rendered "children" listing of one ontological node
+
+nodes:
+  # Ontological nodes: things you navigate *through*. They hold children.
+  region:
+    ontological: true
+    description: A named area of the graph. The default way to group nodes. Regions may overlap.
+  project:
+    ontological: true
+    root: true                    # sessions link to these; everything must be reachable from one
+    description: Entry point for a session. May contain regions, nodes and other projects.
+
+  # Plain nodes: the knowledge itself.
+  node:
+    description: A piece of knowledge.
+  report:
+    description: An agent's intermediate report, ingested from a file with `okg report`.
+    limits: {body_tokens: 25000}
+  directive:
+    description: Something agents working under the parent must do.
+    body_in_children: true        # body is shown in the parent's children listing
+    limits: {body_tokens: 1000}
+  constraint:
+    description: Something agents working under the parent must not do, or a boundary to stay in.
+    body_in_children: true
+    limits: {body_tokens: 1000}
+
+edges:
+  contains:
+    description: Ontological parent -> child. Created with --in and `okg mv`.
+  ref:
+    description: Plain reference, extracted from [[id]] in a body.
+  tracks:
+    description: Source's content depends on target's content. When the target changes, the source is flagged.
+    on_target_change: tracked_is_dirty
+  depends_on:
+    description: Source needs target first. Kept acyclic.
+    acyclic: true

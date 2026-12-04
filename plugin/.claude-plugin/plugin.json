@@ -1,0 +1,6 @@
+{
+  "name": "okg",
+  "version": "0.1.0",
+  "description": "Ontological knowledge graph: a simple shared memory for agents. Needs the okg command (see the README).",
+  "author": { "name": "broomstick-ai" }
+}

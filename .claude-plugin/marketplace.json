@@ -1,0 +1,12 @@
+{
+  "name": "okg",
+  "owner": { "name": "broomstick-ai" },
+  "description": "OKG: an ontological knowledge graph that gives agents a simple shared memory.",
+  "plugins": [
+    {
+      "name": "okg",
+      "source": "./plugin",
+      "description": "Ontological knowledge graph: a simple shared memory for agents."
+    }
+  ]
+}
