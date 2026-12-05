@@ -28,6 +28,8 @@ if command -v claude >/dev/null; then
   [ -f "$HERE/okg/types.yaml" ] && MARKET="$HERE" || MARKET="$REPO"
   claude plugin marketplace add "$MARKET" || true
   claude plugin install okg@okg || echo "Could not install the plugin. In Claude Code run: /plugin install okg@okg"
+  claude plugin marketplace update okg >/dev/null 2>&1 || true   # when upgrading: fetch and apply the new plugin version
+  claude plugin update okg@okg >/dev/null 2>&1 || true
 else
   echo "Claude Code was not found, so the plugin was skipped. okg still works from any terminal."
 fi
