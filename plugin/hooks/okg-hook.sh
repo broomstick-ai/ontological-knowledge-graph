@@ -2,7 +2,8 @@
 # Hands a Claude Code hook event to `okg hook`.
 #   session: links the session to its project and shows the project. After a
 #            compaction it also resets what the agent is recorded as having seen.
-#   bash:    gives each subagent its own viewer id when it runs okg.
+#   bash:    tells okg which subagent is calling, so each has its own record of what it has seen.
+#   subagent-stop: notes that a subagent ended, so its record can be tidied up later.
 input=$(cat)
 if [ "$1" = bash ]; then
   case "$input" in *okg*) ;; *) exit 0 ;; esac   # not an okg command: do nothing, fast

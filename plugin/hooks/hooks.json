@@ -11,6 +11,11 @@
         "matcher": "Bash",
         "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/okg-hook.sh\" bash" }]
       }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/okg-hook.sh\" subagent-stop" }]
+      }
     ]
   }
 }

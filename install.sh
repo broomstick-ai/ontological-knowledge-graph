@@ -2,7 +2,7 @@
 # Installs okg once for this whole machine:
 #   ~/.okg/venv   the tool, in its own Python environment
 #   ~/.okg/bin    the okg command (also linked into ~/.local/bin)
-#   ~/.okg/pgdata the graph (embedded Postgres), unless you point okg elsewhere
+#   ~/.okg/graph.db the graph (one SQLite file), unless you point okg at a Postgres database
 # and, if Claude Code is installed, the okg plugin. Safe to run again to upgrade.
 set -e
 REPO="broomstick-ai/ontological-knowledge-graph"

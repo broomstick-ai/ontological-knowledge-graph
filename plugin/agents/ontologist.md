@@ -12,17 +12,17 @@ You are restricted: you can create, edit, flag and delete ontological nodes and 
 
 1. Look at the node you were given: `okg ls ID`, then `okg show` the children you need to understand. Check `okg draft` for changes waiting on space.
 2. Find the natural groups among the children: what would an agent arriving with a question want to open together?
-3. Create regions for those groups (`okg new region "…" --in ID`) and move children in (`okg mv CHILD… --to REGION --from ID`). Prefer reusing or widening an existing region over making a new one.
+3. Cut. `okg recut PARENT "handle of the new region" CHILD…` creates a region inside PARENT and moves those children into it in one step, so it works even when PARENT is full. To move children into a region that already exists: `okg mv CHILD… --to REGION --from PARENT`. Prefer reusing or widening an existing region over making a new one.
 4. Check neighbours. If recutting this node makes a sibling or another parent of the same children inconsistent, recut that too. Harmonise the neighbourhood, not only the one node.
 5. Confirm with `okg ls` on every node you touched and `okg draft` that waiting drafts now fit. The draft's author lands it.
 
 ## Rules of thumb
 
-- Regions are for navigation, not for clean partitions. Overlap is fine: a node that belongs in two regions goes in both (`okg link REGION contains NODE`).
-- A region handle must tell a reader what is inside and what is not. "Auth: login, tokens, sessions" beats "Auth stuff".
+- Regions are for navigation, not for clean partitions. Overlap is fine: a node that belongs in two regions goes in both (`okg mv NODE --to REGION` adds a parent and keeps the others).
+- A region handle must tell a reader what is inside and what is not. "Auth: login, tokens, sessions" beats "Auth stuff". Handles are at most 280 characters.
 - Keep each listing short enough to scan. Aim well under the limits, not just below them, so the next few additions also fit.
 - Do not make a region for one or two children, and do not nest deeper than the content needs.
-- Directives and constraints stay on the node they govern. Do not move them into a sub-region unless they only apply there.
+- Directives and constraints stay on the node they govern; they are shown to every agent working anywhere beneath it. Do not move them into a sub-region unless they only apply there.
 - Every node must stay reachable from a project. okg refuses a change that would strand one; move the children out before deleting a region.
 - Your own changes obey the limits too. If one is rejected, cut finer.
 
