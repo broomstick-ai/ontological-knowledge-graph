@@ -265,18 +265,6 @@ def cmd_status(a):
     print(f"this session: agent {g.agent}, " + (f"project {p} \"{g.node(p)['handle']}\"" if p else "no project linked"))
 
 
-def cmd_stop(a):
-    from . import db
-
-    if os.environ.get("OKG_DATABASE_URL") or db.config().get("database_url"):
-        print("the graph lives in an external database; nothing to stop")
-        return
-    import pgserver
-
-    pgserver.get_server(db.HOME / "pgdata", cleanup_mode="stop").cleanup()
-    print("embedded Postgres stopped; it starts again the next time okg runs")
-
-
 def cmd_export(a):
     from .db import connect, export
 
@@ -418,7 +406,6 @@ def parser():
     s.add_argument("key", nargs="?", choices=["db"])
     s.add_argument("value", nargs="?")
     add("status", cmd_status, "where the graph lives and what is in it")
-    add("stop", cmd_stop, "stop the embedded Postgres server (it restarts on next use)")
     add("export", cmd_export, "print the whole graph as JSON")
     s = add("import", cmd_import, "load an export into an empty graph")
     s.add_argument("file")

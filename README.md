@@ -121,10 +121,10 @@ The built-in types are defined the same way, in [okg/types.yaml](okg/types.yaml)
 ## Good to know
 
 - Token counts are estimates (characters divided by 4).
-- The built-in database keeps running in the background so that `okg` answers quickly. `okg stop` stops it; it starts again on the next use.
+- Nothing runs in the background. The built-in database starts when an `okg` command runs and stops when it finishes.
 - The ontologist agent can only reorganise regions and projects. It cannot rewrite your knowledge.
 - Everything must be reachable from a project, so nothing gets lost in a corner of the graph.
-- To remove OKG: `claude plugin uninstall okg@okg`, `okg stop`, then delete `~/.okg` and `~/.local/bin/okg`.
+- To remove OKG: `claude plugin uninstall okg@okg`, then delete `~/.okg` and `~/.local/bin/okg`.
 
 ## Development
 

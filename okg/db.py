@@ -63,10 +63,12 @@ def database_url():
     url = os.environ.get("OKG_DATABASE_URL") or config().get("database_url")
     if url:
         return url
-    import pgserver  # bundled Postgres; started on first use and left running
+    import pgserver  # bundled Postgres: starts for this command, stops when the last okg command using it exits
 
     HOME.mkdir(parents=True, exist_ok=True)
-    return pgserver.get_server(HOME / "pgdata", cleanup_mode=None).get_uri()
+    global _server  # keep the handle alive until this process exits
+    _server = pgserver.get_server(HOME / "pgdata")
+    return _server.get_uri()
 
 
 def connect():

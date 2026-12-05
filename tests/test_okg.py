@@ -37,10 +37,6 @@ class OkgTest(unittest.TestCase):
         okg("new", "node", "Cache TTL mirrors rotation", "--body", "Matches [[tracks:3]].", "--in", 2)  # 4
         okg("new", "directive", "Never log raw tokens", "--body", "Mask them. Why: [[3]]", "--in", 1)   # 5
 
-    @classmethod
-    def tearDownClass(cls):
-        okg("stop")
-
     def test_nothing_is_shown_twice(self):
         first = okg("show", 3, agent="reader")
         self.assertIn("Keys rotate nightly", first)
