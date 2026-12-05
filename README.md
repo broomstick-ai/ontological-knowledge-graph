@@ -1,10 +1,10 @@
 # OKG: ontological knowledge graph
 
-A memory for your AI agents that stays small enough to read.
+A knowledge graph for AI agents, built for drilling down.
 
-Agents forget everything between sessions, and the usual fix (a growing pile of notes files) ends with the agent reading far too much or missing the one note that mattered. OKG keeps what your agents learn in one graph and lets them **drill down** to the part they need: project, then region, then node. They read a few short lines at each step instead of the whole pile.
+All knowledge lives in one graph. Projects and regions sit on top of it as a way in: an agent opens a project, sees the one-line handles of what is inside, opens a region, and so on, reading only what it needs.
 
-It is one command, `okg`, one small plugin for Claude Code, and a database that runs by itself on your machine.
+It is one command, `okg`, a small plugin for Claude Code, and an embedded Postgres database.
 
 ## Install
 
